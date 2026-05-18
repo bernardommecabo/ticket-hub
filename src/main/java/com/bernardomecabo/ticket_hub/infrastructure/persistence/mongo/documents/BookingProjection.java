@@ -1,7 +1,6 @@
 package com.bernardomecabo.ticket_hub.infrastructure.persistence.mongo.documents;
 
-import com.bernardomecabo.ticket_hub.domain.booking.Booking;
-import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.BookingCreatedEvent;
+import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.BookingCreatedEvent;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.annotation.Id;
@@ -30,17 +29,6 @@ public class BookingProjection{
     @PersistenceCreator
     public BookingProjection() {}
 
-    public BookingProjection(Booking booking){
-        this.id = booking.getId();
-        this.eventId = booking.getEventId();
-        this.customerId = booking.getCustomerId();
-        this.seatId = booking.getSeatId();
-        this.status = booking.getStatus().toString();
-        this.price = booking.getPrice();
-        this.createdAt = booking.getCreatedAt();
-        this.lastUpdated = LocalDateTime.now();
-    }
-
     public BookingProjection(BookingCreatedEvent event) {
         this.id = event.id();
         this.eventId = event.eventId();
@@ -51,6 +39,4 @@ public class BookingProjection{
         this.createdAt = event.createdAt();
         this.lastUpdated = event.lastUpdated();
     }
-
-
 }

@@ -1,4 +1,4 @@
-package com.bernardomecabo.ticket_hub.infrastructure.messaging.events;
+package com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking;
 
 import com.bernardomecabo.ticket_hub.domain.booking.Booking;
 
