@@ -12,24 +12,21 @@ import java.util.UUID;
 @Getter
 @Setter
 @Entity
-@Table(name = "bookings", uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"event_id", "seat_id"})
-})
 public class Booking {
 
     @Id
     private UUID id;
 
-    @Column(name = "event_id", nullable = false)
+    @Column(nullable = false)
     private UUID eventId;
 
-    @Column(name = "customer_id", nullable = false)
+    @Column(nullable = false)
     private UUID customerId;
 
-    @Column(name = "seat_id", nullable = false)
+    @Column(nullable = false)
     private String seatId;
 
-    @Column(name = "price", nullable = false, precision = 19, scale = 2)
+    @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal price;
 
     @Enumerated(EnumType.STRING)
@@ -51,10 +48,17 @@ public class Booking {
         return booking;
     }
 
-    public void confirm(){
+//    public void confirm(){
+//        if (this.status != BookingStatus.PENDING){
+//            throw new IllegalStateException("Only pending bookings can be confirmed!");
+//        }
+//        this.status = BookingStatus.CONFIRMED;
+//    }
+
+    public void expire(){
         if (this.status != BookingStatus.PENDING){
-            throw new IllegalStateException("Only pending bookings can be confirmed!");
+            throw new IllegalStateException("Only pending bookings can be expired!");
         }
-        this.status = BookingStatus.CONFIRMED;
+        this.status = BookingStatus.EXPIRED;
     }
 }

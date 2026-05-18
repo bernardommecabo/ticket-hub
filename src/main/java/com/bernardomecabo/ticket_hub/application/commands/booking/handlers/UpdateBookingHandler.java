@@ -3,10 +3,10 @@ package com.bernardomecabo.ticket_hub.application.commands.booking.handlers;
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.UpdateBookingResponse;
 import com.bernardomecabo.ticket_hub.application.commands.booking.UpdateBookingCommand;
 import com.bernardomecabo.ticket_hub.domain.booking.Booking;
-import com.bernardomecabo.ticket_hub.infrastructure.persistence.mongo.documents.BookingProjection;
-import com.bernardomecabo.ticket_hub.infrastructure.persistence.mongo.repositories.MongoBookingRepository;
+import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.BookingUpdatedEvent;
 import com.bernardomecabo.ticket_hub.infrastructure.persistence.postgre.repositories.booking.BookingRepository;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,11 +15,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class UpdateBookingHandler {
 
     private final BookingRepository repository;
-    private final MongoBookingRepository mongoRepository;
+    private final StreamBridge streamBridge;
 
-    public UpdateBookingHandler(BookingRepository repository, MongoBookingRepository mongoRepository) {
+    public UpdateBookingHandler(BookingRepository repository, StreamBridge streamBridge) {
         this.repository = repository;
-        this.mongoRepository = mongoRepository;
+        this.streamBridge = streamBridge;
     }
 
     public UpdateBookingResponse ProcessTask(UpdateBookingCommand command){
@@ -27,14 +27,13 @@ public class UpdateBookingHandler {
                 .orElseThrow(() -> new EntityNotFoundException("Booking with id " + command.id() + " was not found."));
 
         if (booking.getEventId().equals(command.eventId()) && booking.getCustomerId().equals(command.customerId())){
-            BookingProjection projection = mongoRepository.findById(command.id());
             booking.setSeatId(command.seatId());
-            repository.save(booking);
-            projection.setSeatId(command.seatId());
-            mongoRepository.save(projection);
 
+            repository.save(booking);
+            streamBridge.send("updateBookingSync-out-0", new BookingUpdatedEvent(booking));
             return new UpdateBookingResponse(booking);
+        }else {
+            throw new SecurityException("This booking do not belong to this customer or event.");
         }
-        throw new SecurityException("This booking do not belong to this customer or event.");
     }
 }

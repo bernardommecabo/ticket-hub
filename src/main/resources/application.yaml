@@ -34,40 +34,118 @@ spring:
           time_zone: UTC
 
   cloud:
+    function:
+      definition: createBookingSync;updateBookingSync;deleteBookingSync;bookingExpiredSync
     stream:
-      # --- General Cloud Stream Configuration ---
-      function:
-        definition: syncBooking # Defines which functional beans (Consumers/Suppliers) to bind
       bindings:
-          # --- Output Binding (Producer/Publisher) ---
-        syncBooking-out-0:
-          destination: booking.sync.exchange # Target RabbitMQ Exchange name
-          content-type: application/json     # Automatically serializes Java records to JSON
-        # --- Input Binding (Consumer/Subscriber) ---
-        syncBooking-in-0:
-          destination: booking.sync.exchange # Source Exchange to consume from
-          group: tickethub-projection-group  # Creates a durable queue with this name (Consumer Group)
-          content-type: application/json     # Automatically deserializes JSON back to Java DTOs
+        # CreateBooking
+        createBookingSync-out-0:
+          destination: booking.create.exchange
+          content-type: application/json     #Message content DTO -> JSON
+        createBookingSync-in-0:
+          destination: booking.create.exchange #Exchange destination
+          group: tickethub-create-group  #Queue name
+          content-type: application/json
           consumer:
-            max-attempts: 3                  # Retry processing up to 3 times on failure
-            back-off-initial-interval: 5000 # Espera 5 segundos entre tentativas
+            max-attempts: 3
+            back-off-initial-interval: 5000
+            back-off-max-interval: 30000
+            back-off-multiplier: 2.0
+
+        # Update Booking
+        updateBookingSync-out-0:
+          destination: booking.update.exchange
+          content-type: application/json
+        updateBookingSync-in-0:
+          destination: booking.update.exchange
+          group: tickethub-update-group
+          content-type: application/json
+          consumer:
+            max-attempts: 3
+            back-off-initial-interval: 5000
+            back-off-max-interval: 30000
+            back-off-multiplier: 2.0
+
+        #Delete Booking
+        deleteBookingSync-out-0:
+          destination: booking.delete.exchange
+          content-type: application/json
+        deleteBookingSync-in-0:
+          destination: booking.delete.exchange
+          group: tickethub-delete-group
+          content-type: application/json
+          consumer:
+            max-attempts: 3
+            back-off-initial-interval: 5000
+            back-off-max-interval: 30000
+            back-off-multiplier: 2.0
+
+        #Expire Booking
+        bookingExpiredSync-out-0:
+          destination: booking.expired.exchange
+          content-type: application/json
+        bookingExpiredSync-in-0:
+          destination: booking.expired.exchange
+          group: tickethub-expired-group
+          content-type: application/json
+          consumer:
+            max-attempts: 3
+            back-off-initial-interval: 5000
             back-off-max-interval: 30000
             back-off-multiplier: 2.0
 
       rabbit:
-        # --- RabbitMQ Specific Bindings ---
         bindings:
-          syncBooking-out-0:
+          #CreateBooking
+          createBookingSync-out-0:
             producer:
               exchangeType: topic            # Standard for flexible event routing
               declareExchange: true          # Automatically creates the exchange if it doesn't exist
-
-          syncBooking-in-0:
+          createBookingSync-in-0:
             consumer:
               bindQueue: true                # Binds the queue to the exchange automatically
               declareExchange: true          # Ensures exchange exists before binding
               queueNameGroupOnly: true       # Uses only the 'group' name for the queue (Clean naming)
               auto-bind-dlq: false            # Automatically creates a Dead Letter Queue for failed messages
+              requeue-rejected: true
+
+          #UpdateBooking
+          updateBookingSync-out-0:
+            producer:
+              exchangeType: topic
+              declareExchange: true
+          updateBookingSync-in-0:
+            consumer:
+              bindQueue: true
+              declareExchange: true
+              queueNameGroupOnly: true
+              auto-bind-dlq: false
+              requeue-rejected: true
+
+          #DeleteBooking
+          deleteBookingSync-out-0:
+            producer:
+              exchangeType: topic
+              declareExchange: true
+          deleteBookingSync-in-0:
+            consumer:
+              bindQueue: true
+              declareExchange: true
+              queueNameGroupOnly: true
+              auto-bind-dlq: false
+              requeue-rejected: true
+
+          #ExpireBooking
+          bookingExpiredSync-out-0:
+            producer:
+              exchangeType: topic
+              declareExchange: true
+          bookingExpiredSync-in-0:
+            consumer:
+              bindQueue: true
+              declareExchange: true
+              queueNameGroupOnly: true
+              auto-bind-dlq: false
               requeue-rejected: true
 
 # Swagger/OpenAPI
