@@ -12,6 +12,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @Entity
+@Table(name = "booking")
 public class Booking {
 
     @Id
@@ -47,13 +48,6 @@ public class Booking {
         booking.createdAt = LocalDateTime.now();
         return booking;
     }
-
-//    public void confirm(){
-//        if (this.status != BookingStatus.PENDING){
-//            throw new IllegalStateException("Only pending bookings can be confirmed!");
-//        }
-//        this.status = BookingStatus.CONFIRMED;
-//    }
 
     public void expire(){
         if (this.status != BookingStatus.PENDING){
