@@ -1,13 +1,18 @@
 package com.bernardomecabo.ticket_hub.api.DTOs.requests.booking;
 
-import jakarta.validation.constraints.NotNull;
-
-import java.util.UUID;
+import com.bernardomecabo.ticket_hub.api.exceptions.ValidUUID;
 
 public record UpdateBookingRequest(
-        @NotNull UUID id,
-        @NotNull UUID eventId,
-        @NotNull UUID customerId,
-        @NotNull UUID seatId
+        @ValidUUID
+        String id,
+
+        @ValidUUID
+        String eventId,
+
+        @ValidUUID
+        String customerId,
+
+        @ValidUUID
+        String seatId
 ) {
 }

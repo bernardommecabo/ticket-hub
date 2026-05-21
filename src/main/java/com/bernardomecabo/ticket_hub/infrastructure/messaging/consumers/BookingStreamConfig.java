@@ -1,10 +1,10 @@
 package com.bernardomecabo.ticket_hub.infrastructure.messaging.consumers;
 
 import com.bernardomecabo.ticket_hub.domain.booking.BookingStatus;
+import com.bernardomecabo.ticket_hub.domain.booking.exceptions.NotFoundException;
 import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.*;
 import com.bernardomecabo.ticket_hub.infrastructure.persistence.mongo.documents.BookingProjection;
 import com.bernardomecabo.ticket_hub.infrastructure.persistence.mongo.repositories.MongoBookingRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -31,7 +31,7 @@ public class BookingStreamConfig {
                 repository.save(projection);
             }
             else{
-                throw new EntityNotFoundException("BookingProjection not found");
+                throw new NotFoundException("The projection of the booking with id:" + event.id() + " was not found");
             }
         };
     }
@@ -44,7 +44,7 @@ public class BookingStreamConfig {
                 repository.delete(projection);
             }
             else{
-                throw new EntityNotFoundException("BookingProjection not found");
+                throw new NotFoundException("The projection of the booking with id:" + event.id() + " was not found");
             }
         };
     }
@@ -57,7 +57,7 @@ public class BookingStreamConfig {
                 projection.setStatus(BookingStatus.EXPIRED.toString());
                 repository.save(projection);
             }else {
-                throw new EntityNotFoundException("BookingProjection not found");
+                throw new NotFoundException("The projection of the booking with id:" + event.id() + " was not found");
             }
         };
     }

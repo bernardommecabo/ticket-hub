@@ -38,8 +38,7 @@ public class CreateBookingHandler {
                 command.seatId(),
                 List.of(BookingStatus.PENDING,BookingStatus.CONFIRMED)
         );
-        if (seatTaken){throw new SeatAlreadyReservedException(command.eventId(),command.seatId());
-        }
+        if (seatTaken){throw new SeatAlreadyReservedException(command.eventId(),command.seatId());}
 
         repository.save(booking);
         streamBridge.send("createBookingSync-out-0", new BookingCreatedEvent(booking));

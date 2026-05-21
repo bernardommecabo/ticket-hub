@@ -1,12 +1,15 @@
 package com.bernardomecabo.ticket_hub.api.DTOs.requests.booking;
 
-import jakarta.validation.constraints.NotNull;
-
-import java.util.UUID;
+import com.bernardomecabo.ticket_hub.api.exceptions.ValidUUID;
 
 public record DeleteBookingRequest(
-        @NotNull UUID id,
-        @NotNull UUID eventId,
-        @NotNull UUID customerId
+        @ValidUUID
+        String id,
+
+        @ValidUUID
+        String eventId,
+
+        @ValidUUID
+        String customerId
 ) {
 }

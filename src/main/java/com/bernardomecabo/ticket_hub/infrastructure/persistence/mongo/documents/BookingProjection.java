@@ -4,6 +4,7 @@ import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.bookin
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.PersistenceCreator;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
@@ -24,6 +25,10 @@ public class BookingProjection{
     private BigDecimal price;
     private LocalDateTime createdAt;
     private LocalDateTime lastUpdated;
+
+    //Necessary for mongo expiration sync
+    @PersistenceCreator
+    public BookingProjection(){}
 
     public BookingProjection(BookingCreatedEvent event) {
         this.id = event.id();

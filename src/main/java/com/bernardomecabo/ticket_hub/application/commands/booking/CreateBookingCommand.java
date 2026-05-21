@@ -12,6 +12,6 @@ public record CreateBookingCommand(
         BigDecimal price
 ) {
     public CreateBookingCommand(CreateBookingRequest request){
-        this(request.eventId(),request.customerId(),request.seatId(),request.price());
+        this(UUID.fromString(request.eventId()),UUID.fromString(request.customerId()),UUID.fromString(request.seatId()),request.price());
     }
 }
