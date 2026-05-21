@@ -8,7 +8,7 @@ public record UpdateBookingCommand(
         UUID id,
         UUID eventId,
         UUID customerId,
-        String seatId
+        UUID seatId
 ) {
     public UpdateBookingCommand(UpdateBookingRequest request){
         this(request.id(), request.eventId(),request.customerId(),request.seatId());

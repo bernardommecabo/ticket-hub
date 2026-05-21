@@ -20,7 +20,7 @@ public class BookingProjection{
 
     private UUID eventId;
     private UUID customerId;
-    private String seatId;
+    private UUID seatId;
     private String status;
     private BigDecimal price;
     private LocalDateTime createdAt;

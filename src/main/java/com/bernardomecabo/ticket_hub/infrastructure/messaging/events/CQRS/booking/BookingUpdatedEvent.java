@@ -9,7 +9,7 @@ public record BookingUpdatedEvent(
         UUID id,
         UUID eventId,
         UUID customerId,
-        String seatId,
+        UUID seatId,
         LocalDateTime lastUpdated
 ) {
     public BookingUpdatedEvent(Booking booking){

@@ -8,7 +8,7 @@ import java.util.UUID;
 public record CreateBookingCommand(
         UUID eventId,
         UUID customerId,
-        String seatId,
+        UUID seatId,
         BigDecimal price
 ) {
     public CreateBookingCommand(CreateBookingRequest request){
