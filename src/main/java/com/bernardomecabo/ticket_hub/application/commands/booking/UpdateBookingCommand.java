@@ -11,6 +11,6 @@ public record UpdateBookingCommand(
         UUID seatId
 ) {
     public UpdateBookingCommand(UpdateBookingRequest request){
-        this(request.id(), request.eventId(),request.customerId(),request.seatId());
+        this(UUID.fromString(request.id()),UUID.fromString(request.eventId()),UUID.fromString(request.customerId()),UUID.fromString(request.seatId()));
     }
 }

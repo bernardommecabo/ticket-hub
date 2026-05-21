@@ -10,6 +10,6 @@ public record DeleteBookingCommand(
         UUID customerId
 ) {
     public DeleteBookingCommand(DeleteBookingRequest request){
-        this(request.id(),request.eventId(),request.customerId());
+        this(UUID.fromString(request.id()),UUID.fromString(request.eventId()),UUID.fromString(request.customerId()));
     }
 }

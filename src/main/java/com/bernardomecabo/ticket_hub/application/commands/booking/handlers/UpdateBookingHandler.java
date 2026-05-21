@@ -3,9 +3,9 @@ package com.bernardomecabo.ticket_hub.application.commands.booking.handlers;
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.UpdateBookingResponse;
 import com.bernardomecabo.ticket_hub.application.commands.booking.UpdateBookingCommand;
 import com.bernardomecabo.ticket_hub.domain.booking.Booking;
+import com.bernardomecabo.ticket_hub.domain.booking.exceptions.NotFoundException;
 import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.BookingUpdatedEvent;
 import com.bernardomecabo.ticket_hub.infrastructure.persistence.postgre.repositories.booking.BookingRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,7 +24,7 @@ public class UpdateBookingHandler {
 
     public UpdateBookingResponse ProcessTask(UpdateBookingCommand command){
         Booking booking = repository.findById(command.id())
-                .orElseThrow(() -> new EntityNotFoundException("Booking with id " + command.id() + " was not found."));
+                .orElseThrow(() -> new NotFoundException("Booking with id " + command.id() + " was not found."));
 
         if (booking.getEventId().equals(command.eventId()) && booking.getCustomerId().equals(command.customerId())){
             booking.setSeatId(command.seatId());
