@@ -25,7 +25,7 @@ public class Booking {
     private UUID customerId;
 
     @Column(nullable = false)
-    private String seatId;
+    private UUID seatId;
 
     @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal price;

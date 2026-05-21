@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public record CreateBookingResponse(
         UUID eventId,
-        String seatId,
+        UUID seatId,
         BigDecimal price
 ) {
     public CreateBookingResponse(Booking booking) {

@@ -10,7 +10,7 @@ public record BookingCreatedEvent(
         UUID id,
         UUID eventId,
         UUID customerId,
-        String seatId,
+        UUID seatId,
         String status,
         BigDecimal price,
         LocalDateTime createdAt,
