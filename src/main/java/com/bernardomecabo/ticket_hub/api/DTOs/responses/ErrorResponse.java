@@ -1,4 +1,4 @@
-package com.bernardomecabo.ticket_hub.api.DTOs.responses.booking;
+package com.bernardomecabo.ticket_hub.api.DTOs.responses;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

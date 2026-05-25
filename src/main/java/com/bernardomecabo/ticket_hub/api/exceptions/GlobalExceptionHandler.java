@@ -1,6 +1,6 @@
 package com.bernardomecabo.ticket_hub.api.exceptions;
 
-import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.ErrorResponse;
+import com.bernardomecabo.ticket_hub.api.DTOs.responses.ErrorResponse;
 import com.bernardomecabo.ticket_hub.domain.booking.exceptions.NotFoundException;
 import com.bernardomecabo.ticket_hub.domain.booking.exceptions.SeatAlreadyReservedException;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
