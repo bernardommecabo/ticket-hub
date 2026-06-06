@@ -1,6 +1,6 @@
 package com.bernardomecabo.ticket_hub.application.commands.booking.handlers;
 
-import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.ConfirmBookingResponse;
+import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.BookingStatusResponse;
 import com.bernardomecabo.ticket_hub.application.commands.booking.ConfirmBookingCommand;
 import com.bernardomecabo.ticket_hub.domain.booking.Booking;
 import com.bernardomecabo.ticket_hub.domain.booking.exceptions.NotFoundException;
@@ -22,7 +22,7 @@ public class ConfirmBookingHandler {
         this.streamBridge = streamBridge;
     }
 
-    public ConfirmBookingResponse ProcessTask(ConfirmBookingCommand command){
+    public BookingStatusResponse ProcessTask(ConfirmBookingCommand command){
         Booking booking = repository.findById(command.id())
                 .orElseThrow(() -> new NotFoundException("Booking with id " + command.id() + " was not found."));
 
@@ -31,7 +31,7 @@ public class ConfirmBookingHandler {
 
             repository.save(booking);
             streamBridge.send("syncBookingStatus-out-0", new BookingStatusChangedEvent(booking));
-            return new ConfirmBookingResponse(booking, "Booking confirmed successfully to the event " + command.eventId() + ".");
+            return new BookingStatusResponse(booking);
         }else {
             throw new SecurityException("This booking do not belong to this customer or event.");
         }

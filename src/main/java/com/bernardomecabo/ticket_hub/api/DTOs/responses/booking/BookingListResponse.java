@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public record BookingListResponse(
+        UUID id,
         UUID seatId,
         String status,
         BigDecimal price,
@@ -14,6 +15,6 @@ public record BookingListResponse(
         LocalDateTime lastUpdated
 ) {
     public BookingListResponse(BookingProjection projection){
-        this(projection.getSeatId(),projection.getStatus(),projection.getPrice(),projection.getCreatedAt(),projection.getLastUpdated());
+        this(projection.getId(),projection.getSeatId(),projection.getStatus(),projection.getPrice(),projection.getCreatedAt(),projection.getLastUpdated());
     }
 }

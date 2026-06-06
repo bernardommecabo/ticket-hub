@@ -1,8 +1,7 @@
 package com.bernardomecabo.ticket_hub.api.controllers.command;
 
 import com.bernardomecabo.ticket_hub.api.DTOs.requests.booking.*;
-import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.CancelBookingResponse;
-import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.ConfirmBookingResponse;
+import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.BookingStatusResponse;
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.CreateBookingResponse;
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.UpdateBookingResponse;
 import com.bernardomecabo.ticket_hub.application.commands.booking.*;
@@ -43,23 +42,23 @@ public class BookingCommandController {
         return new ResponseEntity<>(bookingResponse, HttpStatus.CREATED);
     }
 
-    @PostMapping("/confirm")
+    @PatchMapping("/confirm")
     @Operation(summary = "Confirm a Booking")
-    public ResponseEntity<ConfirmBookingResponse> confirmBooking(@RequestBody @Valid ConfirmBookingRequest request){
+    public ResponseEntity<BookingStatusResponse> confirmBooking(@RequestBody @Valid ConfirmBookingRequest request){
         ConfirmBookingCommand command = new ConfirmBookingCommand(request);
-        ConfirmBookingResponse response = confirmBookingHandler.ProcessTask(command);
+        BookingStatusResponse response = confirmBookingHandler.ProcessTask(command);
         return new ResponseEntity<>(response,HttpStatus.ACCEPTED);
     }
 
-    @PostMapping("/cancel")
+    @PatchMapping("/cancel")
     @Operation(summary = "Cancel a Booking")
-    public ResponseEntity<CancelBookingResponse> cancelBooking(@RequestBody @Valid CancelBookingRequest request){
+    public ResponseEntity<BookingStatusResponse> cancelBooking(@RequestBody @Valid CancelBookingRequest request){
         CancelBookingCommand command = new CancelBookingCommand(request);
-        CancelBookingResponse response = cancelBookingHandler.ProcessTask(command);
+        BookingStatusResponse response = cancelBookingHandler.ProcessTask(command);
         return new ResponseEntity<>(response, HttpStatus.ACCEPTED);
     }
 
-    @PutMapping
+    @PatchMapping
     @Operation(summary = "Update a Booking", description = "Change the seat")
     public ResponseEntity<UpdateBookingResponse> updateBooking(@RequestBody @Valid UpdateBookingRequest request){
         UpdateBookingCommand command = new UpdateBookingCommand(request);
