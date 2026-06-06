@@ -49,6 +49,20 @@ public class Booking {
         return booking;
     }
 
+    public void confirm(){
+        if (this.status != BookingStatus.PENDING){
+            throw new IllegalStateException("Only pending bookings can be confirmed!");
+        }
+        this.status = BookingStatus.CONFIRMED;
+    }
+
+    public void cancel(){
+        if (this.status != BookingStatus.PENDING){
+            throw new IllegalStateException("Only pending bookings can be cancelled!");
+        }
+        this.status = BookingStatus.CANCELLED;
+    }
+
     public void expire(){
         if (this.status != BookingStatus.PENDING){
             throw new IllegalStateException("Only pending bookings can be expired!");

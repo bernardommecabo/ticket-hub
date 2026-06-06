@@ -4,7 +4,7 @@ import com.bernardomecabo.ticket_hub.application.commands.booking.ExpirationBook
 import com.bernardomecabo.ticket_hub.domain.booking.Booking;
 import com.bernardomecabo.ticket_hub.domain.booking.BookingStatus;
 import com.bernardomecabo.ticket_hub.domain.booking.exceptions.NotFoundException;
-import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.BookingExpiredEvent;
+import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.BookingStatusChangedEvent;
 import com.bernardomecabo.ticket_hub.infrastructure.persistence.postgre.repositories.booking.BookingRepository;
 import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
@@ -32,7 +32,7 @@ public class ExpireBookingHandler {
             booking.expire();
 
             repository.save(booking);
-            streamBridge.send("bookingExpiredSync-out-0", new BookingExpiredEvent(booking.getId()));
+            streamBridge.send("syncBookingStatus-out-0", new BookingStatusChangedEvent(booking));
         }
         else throw new NotFoundException("Booking with id " + command.id() + " not found to be expired");
     }

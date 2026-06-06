@@ -40,22 +40,19 @@ spring:
 
   cloud:
     function:
-      definition: createBookingSync;updateBookingSync;deleteBookingSync;bookingExpiredSync
+      definition: createBookingSync;updateBookingSync;deleteBookingSync;syncBookingStatus
     stream:
       bindings:
-        # CreateBooking
+        # Create Booking
         createBookingSync-out-0:
           destination: booking.create.exchange
-          content-type: application/json     #Message content DTO -> JSON
+          content-type: application/json
         createBookingSync-in-0:
-          destination: booking.create.exchange #Exchange destination
-          group: tickethub-create-group  #Queue name
+          destination: booking.create.exchange
+          group: tickethub-create-group
           content-type: application/json
           consumer:
             max-attempts: 3
-            back-off-initial-interval: 5000
-            back-off-max-interval: 30000
-            back-off-multiplier: 2.0
 
         # Update Booking
         updateBookingSync-out-0:
@@ -67,11 +64,8 @@ spring:
           content-type: application/json
           consumer:
             max-attempts: 3
-            back-off-initial-interval: 5000
-            back-off-max-interval: 30000
-            back-off-multiplier: 2.0
 
-        #Delete Booking
+        # Delete Booking
         deleteBookingSync-out-0:
           destination: booking.delete.exchange
           content-type: application/json
@@ -81,40 +75,32 @@ spring:
           content-type: application/json
           consumer:
             max-attempts: 3
-            back-off-initial-interval: 5000
-            back-off-max-interval: 30000
-            back-off-multiplier: 2.0
 
-        #Expire Booking
-        bookingExpiredSync-out-0:
-          destination: booking.expired.exchange
+        # Status Change — confirm, cancel e expire (único canal para os três)
+        syncBookingStatus-out-0:
+          destination: booking.status.exchange
           content-type: application/json
-        bookingExpiredSync-in-0:
-          destination: booking.expired.exchange
-          group: tickethub-expired-group
+        syncBookingStatus-in-0:
+          destination: booking.status.exchange
+          group: tickethub-status-group
           content-type: application/json
           consumer:
             max-attempts: 3
-            back-off-initial-interval: 5000
-            back-off-max-interval: 30000
-            back-off-multiplier: 2.0
 
       rabbit:
         bindings:
-          #CreateBooking
           createBookingSync-out-0:
             producer:
-              exchangeType: topic            # Standard for flexible event routing
-              declareExchange: true          # Automatically creates the exchange if it doesn't exist
+              exchangeType: topic
+              declareExchange: true
           createBookingSync-in-0:
             consumer:
-              bindQueue: true                # Binds the queue to the exchange automatically
-              declareExchange: true          # Ensures exchange exists before binding
-              queueNameGroupOnly: true       # Uses only the 'group' name for the queue (Clean naming)
-              auto-bind-dlq: false            # Automatically creates a Dead Letter Queue for failed messages
+              bindQueue: true
+              declareExchange: true
+              queueNameGroupOnly: true
+              auto-bind-dlq: false
               requeue-rejected: true
 
-          #UpdateBooking
           updateBookingSync-out-0:
             producer:
               exchangeType: topic
@@ -127,7 +113,6 @@ spring:
               auto-bind-dlq: false
               requeue-rejected: true
 
-          #DeleteBooking
           deleteBookingSync-out-0:
             producer:
               exchangeType: topic
@@ -140,12 +125,11 @@ spring:
               auto-bind-dlq: false
               requeue-rejected: true
 
-          #ExpireBooking
-          bookingExpiredSync-out-0:
+          syncBookingStatus-out-0:
             producer:
               exchangeType: topic
               declareExchange: true
-          bookingExpiredSync-in-0:
+          syncBookingStatus-in-0:
             consumer:
               bindQueue: true
               declareExchange: true

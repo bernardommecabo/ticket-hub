@@ -1,16 +1,12 @@
 package com.bernardomecabo.ticket_hub.api.controllers.command;
 
-import com.bernardomecabo.ticket_hub.api.DTOs.requests.booking.CreateBookingRequest;
-import com.bernardomecabo.ticket_hub.api.DTOs.requests.booking.DeleteBookingRequest;
-import com.bernardomecabo.ticket_hub.api.DTOs.requests.booking.UpdateBookingRequest;
+import com.bernardomecabo.ticket_hub.api.DTOs.requests.booking.*;
+import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.CancelBookingResponse;
+import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.ConfirmBookingResponse;
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.CreateBookingResponse;
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.UpdateBookingResponse;
-import com.bernardomecabo.ticket_hub.application.commands.booking.CreateBookingCommand;
-import com.bernardomecabo.ticket_hub.application.commands.booking.DeleteBookingCommand;
-import com.bernardomecabo.ticket_hub.application.commands.booking.UpdateBookingCommand;
-import com.bernardomecabo.ticket_hub.application.commands.booking.handlers.CreateBookingHandler;
-import com.bernardomecabo.ticket_hub.application.commands.booking.handlers.DeleteBookingHandler;
-import com.bernardomecabo.ticket_hub.application.commands.booking.handlers.UpdateBookingHandler;
+import com.bernardomecabo.ticket_hub.application.commands.booking.*;
+import com.bernardomecabo.ticket_hub.application.commands.booking.handlers.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -28,11 +24,15 @@ public class BookingCommandController {
     private final CreateBookingHandler createBookingHandler;
     private final DeleteBookingHandler deleteBookingHandler;
     private final UpdateBookingHandler updateBookingHandler;
+    private final ConfirmBookingHandler confirmBookingHandler;
+    private final CancelBookingHandler cancelBookingHandler;
 
-    public BookingCommandController(CreateBookingHandler createBookingHandler, DeleteBookingHandler deleteBookingHandler, UpdateBookingHandler updateBookingHandler) {
+    public BookingCommandController(CreateBookingHandler createBookingHandler, DeleteBookingHandler deleteBookingHandler, UpdateBookingHandler updateBookingHandler, ConfirmBookingHandler confirmBookingHandler, CancelBookingHandler cancelBookingHandler) {
         this.createBookingHandler = createBookingHandler;
         this.deleteBookingHandler = deleteBookingHandler;
         this.updateBookingHandler = updateBookingHandler;
+        this.confirmBookingHandler = confirmBookingHandler;
+        this.cancelBookingHandler = cancelBookingHandler;
     }
 
     @PostMapping
@@ -43,12 +43,28 @@ public class BookingCommandController {
         return new ResponseEntity<>(bookingResponse, HttpStatus.CREATED);
     }
 
+    @PostMapping("/confirm")
+    @Operation(summary = "Confirm a Booking")
+    public ResponseEntity<ConfirmBookingResponse> confirmBooking(@RequestBody @Valid ConfirmBookingRequest request){
+        ConfirmBookingCommand command = new ConfirmBookingCommand(request);
+        ConfirmBookingResponse response = confirmBookingHandler.ProcessTask(command);
+        return new ResponseEntity<>(response,HttpStatus.ACCEPTED);
+    }
+
+    @PostMapping("/cancel")
+    @Operation(summary = "Cancel a Booking")
+    public ResponseEntity<CancelBookingResponse> cancelBooking(@RequestBody @Valid CancelBookingRequest request){
+        CancelBookingCommand command = new CancelBookingCommand(request);
+        CancelBookingResponse response = cancelBookingHandler.ProcessTask(command);
+        return new ResponseEntity<>(response, HttpStatus.ACCEPTED);
+    }
+
     @PutMapping
     @Operation(summary = "Update a Booking", description = "Change the seat")
-    public ResponseEntity<?> updateBooking(@RequestBody @Valid UpdateBookingRequest request){
+    public ResponseEntity<UpdateBookingResponse> updateBooking(@RequestBody @Valid UpdateBookingRequest request){
         UpdateBookingCommand command = new UpdateBookingCommand(request);
         UpdateBookingResponse bookingResponse = updateBookingHandler.ProcessTask(command);
-        return new ResponseEntity<>(bookingResponse, HttpStatus.OK);
+        return new ResponseEntity<>(bookingResponse, HttpStatus.ACCEPTED);
     }
 
     @DeleteMapping

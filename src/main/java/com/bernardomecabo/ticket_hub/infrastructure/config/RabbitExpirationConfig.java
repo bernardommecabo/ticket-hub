@@ -16,7 +16,7 @@ public class RabbitExpirationConfig {
     public static final String EXPIRATION_QUEUE   = "booking.expiration.queue";
     public static final String EXPIRATION_DLX     = "booking.expiration.dlx";
     public static final String EXPIRATION_DLQ     = "booking.expiration.dlq";
-    public static final long   TTL_MS             = 10000; //15 * 60 * 1000L; //15min
+    public static final long   TTL_MS             = 15 * 60 * 1000L; //15min
 
     @Bean
     Queue expirationQueue() {

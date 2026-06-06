@@ -1,6 +1,5 @@
 package com.bernardomecabo.ticket_hub.infrastructure.messaging.consumers;
 
-import com.bernardomecabo.ticket_hub.domain.booking.BookingStatus;
 import com.bernardomecabo.ticket_hub.domain.booking.exceptions.NotFoundException;
 import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.*;
 import com.bernardomecabo.ticket_hub.infrastructure.persistence.mongo.documents.BookingProjection;
@@ -50,11 +49,12 @@ public class BookingStreamConfig {
     }
 
     @Bean
-    public Consumer<BookingExpiredEvent> bookingExpiredSync(MongoBookingRepository repository) {
+    public Consumer<BookingStatusChangedEvent> syncBookingStatus(MongoBookingRepository repository) {
         return event -> {
             BookingProjection projection = repository.findById(event.id());
             if(projection != null){
-                projection.setStatus(BookingStatus.EXPIRED.toString());
+                projection.setStatus(event.status().toString());
+                projection.setLastUpdated(event.lastUpdated());
                 repository.save(projection);
             }else {
                 throw new NotFoundException("The projection of the booking with id:" + event.id() + " was not found");
