@@ -1,4 +1,4 @@
-package com.bernardomecabo.ticket_hub.application.commands.booking;
+package com.bernardomecabo.ticket_hub.application.commands.booking.records;
 
 import java.util.UUID;
 

@@ -1,15 +1,12 @@
 package com.bernardomecabo.ticket_hub.api.controllers.query;
 
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.BookingListResponse;
-import com.bernardomecabo.ticket_hub.application.queries.booking.GetBookingsByCustomerId;
+import com.bernardomecabo.ticket_hub.application.queries.booking.handlers.GetBookingsByCustomerIdHandler;
+import com.bernardomecabo.ticket_hub.application.queries.booking.records.GetBookingsByCustomerIdQuery;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -19,17 +16,16 @@ import java.util.UUID;
 @Tag(name = "Booking")
 public class BookingQueryController {
 
-    private final GetBookingsByCustomerId getBookingsByCustomerId;
+    private final GetBookingsByCustomerIdHandler handler;
 
-    public BookingQueryController(GetBookingsByCustomerId getBookingsByCustomerId) {
-        this.getBookingsByCustomerId = getBookingsByCustomerId;
+    public BookingQueryController(GetBookingsByCustomerIdHandler handler) {
+        this.handler = handler;
     }
 
-    @GetMapping
+    @GetMapping("/{customerId}")
     @Operation(summary = "Get all bookings by customer ID")
-    public ResponseEntity<List<BookingListResponse>> getBookingsByCustomerId(@RequestParam UUID customerId){
-        List<BookingListResponse> responses = getBookingsByCustomerId.ProcessTask(customerId);
-        return new ResponseEntity<>(responses, HttpStatus.OK);
+    public ResponseEntity<List<BookingListResponse>> getBookingsByCustomerId(@PathVariable UUID customerId){
+        return ResponseEntity.ok(handler.ProcessTask(new GetBookingsByCustomerIdQuery(customerId)));
     }
 
 }

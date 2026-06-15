@@ -1,7 +1,7 @@
 package com.bernardomecabo.ticket_hub.application.commands.booking.handlers;
 
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.CreateBookingResponse;
-import com.bernardomecabo.ticket_hub.application.commands.booking.CreateBookingCommand;
+import com.bernardomecabo.ticket_hub.application.commands.booking.records.CreateBookingCommand;
 import com.bernardomecabo.ticket_hub.domain.booking.Booking;
 import com.bernardomecabo.ticket_hub.domain.booking.BookingStatus;
 import com.bernardomecabo.ticket_hub.domain.booking.exceptions.SeatAlreadyReservedException;

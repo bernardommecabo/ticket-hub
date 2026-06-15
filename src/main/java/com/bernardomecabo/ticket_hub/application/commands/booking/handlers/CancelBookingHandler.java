@@ -1,7 +1,7 @@
 package com.bernardomecabo.ticket_hub.application.commands.booking.handlers;
 
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.BookingStatusResponse;
-import com.bernardomecabo.ticket_hub.application.commands.booking.CancelBookingCommand;
+import com.bernardomecabo.ticket_hub.application.commands.booking.records.CancelBookingCommand;
 import com.bernardomecabo.ticket_hub.domain.booking.Booking;
 import com.bernardomecabo.ticket_hub.domain.booking.exceptions.NotFoundException;
 import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.BookingStatusChangedEvent;

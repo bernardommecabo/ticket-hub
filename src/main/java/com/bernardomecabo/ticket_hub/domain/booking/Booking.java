@@ -1,6 +1,6 @@
 package com.bernardomecabo.ticket_hub.domain.booking;
 
-import com.bernardomecabo.ticket_hub.application.commands.booking.CreateBookingCommand;
+import com.bernardomecabo.ticket_hub.application.commands.booking.records.CreateBookingCommand;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

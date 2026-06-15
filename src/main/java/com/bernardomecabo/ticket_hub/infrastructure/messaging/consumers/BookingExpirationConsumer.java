@@ -1,6 +1,6 @@
 package com.bernardomecabo.ticket_hub.infrastructure.messaging.consumers;
 
-import com.bernardomecabo.ticket_hub.application.commands.booking.ExpirationBookingCommand;
+import com.bernardomecabo.ticket_hub.application.commands.booking.records.ExpirationBookingCommand;
 import com.bernardomecabo.ticket_hub.application.commands.booking.handlers.ExpireBookingHandler;
 import com.bernardomecabo.ticket_hub.infrastructure.config.RabbitExpirationConfig;
 import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.BookingExpirationEvent;

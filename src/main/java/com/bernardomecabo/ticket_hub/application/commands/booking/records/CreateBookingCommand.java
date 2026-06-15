@@ -1,4 +1,4 @@
-package com.bernardomecabo.ticket_hub.application.commands.booking;
+package com.bernardomecabo.ticket_hub.application.commands.booking.records;
 
 import com.bernardomecabo.ticket_hub.api.DTOs.requests.booking.CreateBookingRequest;
 

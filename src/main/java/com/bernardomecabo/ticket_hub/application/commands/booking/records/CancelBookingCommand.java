@@ -1,16 +1,16 @@
-package com.bernardomecabo.ticket_hub.application.commands.booking;
+package com.bernardomecabo.ticket_hub.application.commands.booking.records;
 
-import com.bernardomecabo.ticket_hub.api.DTOs.requests.booking.UpdateBookingRequest;
+import com.bernardomecabo.ticket_hub.api.DTOs.requests.booking.CancelBookingRequest;
 
 import java.util.UUID;
 
-public record UpdateBookingCommand(
+public record CancelBookingCommand(
         UUID id,
         UUID eventId,
         UUID customerId,
         UUID seatId
 ) {
-    public UpdateBookingCommand(UpdateBookingRequest request){
+    public CancelBookingCommand(CancelBookingRequest request) {
         this(UUID.fromString(request.id()),UUID.fromString(request.eventId()),UUID.fromString(request.customerId()),UUID.fromString(request.seatId()));
     }
 }

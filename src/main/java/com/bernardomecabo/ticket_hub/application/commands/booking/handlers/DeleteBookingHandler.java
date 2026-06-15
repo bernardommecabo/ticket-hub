@@ -1,6 +1,6 @@
 package com.bernardomecabo.ticket_hub.application.commands.booking.handlers;
 
-import com.bernardomecabo.ticket_hub.application.commands.booking.DeleteBookingCommand;
+import com.bernardomecabo.ticket_hub.application.commands.booking.records.DeleteBookingCommand;
 import com.bernardomecabo.ticket_hub.domain.booking.Booking;
 import com.bernardomecabo.ticket_hub.domain.booking.exceptions.NotFoundException;
 import com.bernardomecabo.ticket_hub.infrastructure.persistence.postgre.repositories.booking.BookingRepository;

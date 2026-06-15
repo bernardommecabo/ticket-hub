@@ -1,7 +1,7 @@
 package com.bernardomecabo.ticket_hub.application.commands.booking.handlers;
 
 import com.bernardomecabo.ticket_hub.api.DTOs.responses.booking.UpdateBookingResponse;
-import com.bernardomecabo.ticket_hub.application.commands.booking.UpdateBookingCommand;
+import com.bernardomecabo.ticket_hub.application.commands.booking.records.UpdateBookingCommand;
 import com.bernardomecabo.ticket_hub.domain.booking.Booking;
 import com.bernardomecabo.ticket_hub.domain.booking.exceptions.NotFoundException;
 import com.bernardomecabo.ticket_hub.infrastructure.messaging.events.CQRS.booking.BookingUpdatedEvent;
